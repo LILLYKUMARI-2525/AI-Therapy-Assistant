@@ -1,0 +1,218 @@
+================================================================================
+     AI THERAPY ASSISTANT — EMOTION-BASED TEST QUESTIONS (10 PER TOPIC)
+================================================================================
+Project: AI-Therapy-Assistant
+Website: http://127.0.0.1:5000
+Instructions: Copy each message into the text box and click SEND.
+             Or record as audio and use "Upload Audio Question".
+
+TOTAL TOPICS:     10 emotions
+QUESTIONS EACH:   10
+TOTAL QUESTIONS:  100
+
+To save as PDF: Open in Word or Notepad → File → Print → Save as PDF
+================================================================================
+
+
+================================================================================
+TOPIC 1: SAD (10 Questions)
+Domain: Therapy | Agent: Supportive Companion
+================================================================================
+
+1.  I feel sad today and I don't know why.
+2.  I am feeling down and nothing seems to cheer me up.
+3.  I feel sad because someone I care about hurt my feelings.
+4.  I am sad and I keep crying when I am alone.
+5.  I feel low and unmotivated to do anything today.
+6.  I am sad after losing something important to me.
+7.  I feel heartbroken and it is hard to move on.
+8.  I am sad because I feel left out by my friends.
+9.  I feel empty and sad even on good days sometimes.
+10. I am sad and I just need someone to understand me.
+
+
+================================================================================
+TOPIC 2: HAPPY (10 Questions)
+Domain: Therapy | Agent: Supportive Companion
+================================================================================
+
+1.  I feel happy and grateful for the good things in my life.
+2.  I am happy because I achieved something I worked hard for.
+3.  I feel joyful spending time with people I love.
+4.  I am happy and proud of how far I have come.
+5.  I feel light and happy after a peaceful morning.
+6.  I am happy because someone said something kind to me today.
+7.  I feel content and happy with where I am right now.
+8.  I am happy and excited about a new opportunity ahead.
+9.  I feel genuinely happy for the first time in a long while.
+10. I am happy and I want to hold onto this positive feeling.
+
+
+================================================================================
+TOPIC 3: ANGRY (10 Questions)
+Domain: Therapy | Agent: CBT Guide
+================================================================================
+
+1.  I feel angry because I was treated unfairly at work.
+2.  I am angry at someone who broke my trust.
+3.  I feel furious and I struggle to calm myself down.
+4.  I am angry because nobody listened to what I said.
+5.  I feel angry and I keep replaying the argument in my head.
+6.  I am mad at myself for making the same mistake again.
+7.  I feel angry when people dismiss my feelings.
+8.  I am angry and I don't know how to express it safely.
+9.  I feel rage building up inside me over small things.
+10. I am angry but I am trying not to say something I will regret.
+
+
+================================================================================
+TOPIC 4: WORRIED (10 Questions)
+Domain: Therapy | Agent: Mindfulness Coach
+================================================================================
+
+1.  I feel worried about what might happen tomorrow.
+2.  I am worried about my family's health and safety.
+3.  I feel worried that I am not doing enough in life.
+4.  I am worried about money and paying my bills on time.
+5.  I feel worried that something bad will go wrong soon.
+6.  I am worried about a conversation I need to have.
+7.  I feel worried when I think about my future plans.
+8.  I am worried that I am falling behind everyone else.
+9.  I feel worried and I cannot stop thinking about it.
+10. I am worried about letting down the people who depend on me.
+
+
+================================================================================
+TOPIC 5: DEPRESSION (10 Questions)
+Domain: Therapy | Agent: Person-Centered Listener
+================================================================================
+
+1.  I feel depressed and I have no energy to get out of bed.
+2.  I am depressed and nothing feels enjoyable anymore.
+3.  I feel depressed like a heavy weight is on me all day.
+4.  I am depressed and I struggle to see any hope ahead.
+5.  I feel depressed and I have lost interest in things I loved.
+6.  I am depressed and I feel disconnected from everyone.
+7.  I feel depressed and I am tired no matter how much I sleep.
+8.  I am depressed and I feel like I am going through the motions.
+9.  I feel depressed and I don't believe things will get better.
+10. I am depressed and I need gentle support without judgment.
+
+
+================================================================================
+TOPIC 6: FRUSTRATED (10 Questions)
+Domain: Therapy | Agent: CBT Guide
+================================================================================
+
+1.  I feel frustrated because nothing is going as planned.
+2.  I am frustrated with how slowly things are moving forward.
+3.  I feel frustrated when people don't understand my point.
+4.  I am frustrated because I keep hitting the same obstacles.
+5.  I feel frustrated with myself for not being more patient.
+6.  I am frustrated because my efforts don't seem to matter.
+7.  I feel frustrated dealing with the same problems every day.
+8.  I am frustrated when technology or systems fail me repeatedly.
+9.  I feel frustrated and stuck in a situation I cannot change.
+10. I am frustrated but I am trying to stay calm and think clearly.
+
+
+================================================================================
+TOPIC 7: SURPRISE (10 Questions)
+Domain: Therapy | Agent: Supportive Companion
+================================================================================
+
+1.  I feel surprised by unexpected news I received today.
+2.  I am surprised and I don't know how to react right now.
+3.  I feel shocked because something happened without warning.
+4.  I am surprised in a good way by someone's kindness toward me.
+5.  I feel surprised and overwhelmed by a sudden change at work.
+6.  I am surprised because the outcome was completely unexpected.
+7.  I feel startled and surprised after hearing something personal.
+8.  I am surprised and my emotions are all mixed up right now.
+9.  I feel surprised by how strongly I reacted to the news.
+10. I am surprised and I need a moment to process what happened.
+
+
+================================================================================
+TOPIC 8: FEARFUL (10 Questions)
+Domain: Therapy | Agent: Mindfulness Coach
+================================================================================
+
+1.  I feel fearful about facing a difficult situation tomorrow.
+2.  I am fearful of failing in front of other people.
+3.  I feel scared that something bad might happen to me.
+4.  I am fearful when I think about the unknown future.
+5.  I feel afraid to speak up because I fear being judged.
+6.  I am fearful of losing someone important in my life.
+7.  I feel scared and my body tenses up when I worry.
+8.  I am fearful about starting something completely new.
+9.  I feel afraid that I am not safe in my environment.
+10. I am fearful but I want to find courage to move forward.
+
+
+================================================================================
+TOPIC 9: CONFIDENT (10 Questions)
+Domain: Therapy | Agent: Supportive Companion
+================================================================================
+
+1.  I feel confident about the decision I made today.
+2.  I am confident in my ability to handle challenges ahead.
+3.  I feel sure of myself after preparing well for something.
+4.  I am confident and proud of the progress I have made.
+5.  I feel confident speaking up about what I believe in.
+6.  I am confident that I can learn and grow from mistakes.
+7.  I feel self-assured and ready to take the next step.
+8.  I am confident because I trusted my own judgment.
+9.  I feel confident and grounded in who I am becoming.
+10. I am confident today and I want to build on this strength.
+
+
+================================================================================
+TOPIC 10: STRESS (10 Questions)
+Domain: Therapy | Agent: Mindfulness Coach
+================================================================================
+
+1.  I feel stressed from too many responsibilities at once.
+2.  I am stressed about deadlines piling up this week.
+3.  I feel stressed and my mind will not slow down at night.
+4.  I am stressed balancing work, school, and personal life.
+5.  I feel stressed when everything demands my attention.
+6.  I am stressed and I notice tension in my body all day.
+7.  I feel stressed because I have no time to rest or recover.
+8.  I am stressed about meeting everyone's expectations of me.
+9.  I feel stressed and overwhelmed by constant pressure.
+10. I am stressed and I need help finding calm in this moment.
+
+
+================================================================================
+                         QUICK REFERENCE TABLE
+================================================================================
+
+Topic        | Questions | Recommended Agent          | Domain
+-------------|-----------|----------------------------|--------
+Sad          | 10        | Supportive Companion       | Therapy
+Happy        | 10        | Supportive Companion       | Therapy
+Angry        | 10        | CBT Guide                  | Therapy
+Worried      | 10        | Mindfulness Coach          | Therapy
+Depression   | 10        | Person-Centered Listener   | Therapy
+Frustrated   | 10        | CBT Guide                  | Therapy
+Surprise     | 10        | Supportive Companion       | Therapy
+Fearful      | 10        | Mindfulness Coach          | Therapy
+Confident    | 10        | Supportive Companion       | Therapy
+Stress       | 10        | Mindfulness Coach          | Therapy
+
+
+================================================================================
+                    WHAT TO CHECK AFTER EACH TEST
+================================================================================
+
+[ ] Emotion badge shows detected mood (e.g. sad, angry, anxious)
+[ ] Therapeutic Response uses validation and guidance (not Q&A)
+[ ] Explainable AI shows mood, confidence, strategy, and agent
+[ ] Response tone matches the emotion you expressed
+[ ] For audio: upload recorded file via "Upload Audio Question"
+
+
+================================================================================
+                         END OF EMOTION QUESTIONS
+================================================================================

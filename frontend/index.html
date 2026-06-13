@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Therapy Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-content">
+                <img src="assets/avatar.svg" alt="Therapy Assistant" class="avatar">
+                <div>
+                    <h1>AI Therapy Assistant</h1>
+                    <p class="subtitle">Explainable · Multimodal · Ethical · Personalized</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <section class="panel input-panel">
+                <h2>Share what's on your mind</h2>
+                <p class="hint">Responses are in therapeutic format — validation and guidance, not Q&amp;A.</p>
+
+                <div class="controls-row">
+                    <label>
+                        Therapy Agent
+                        <select id="agentSelect"></select>
+                    </label>
+                    <label>
+                        Domain
+                        <select id="domainSelect"></select>
+                    </label>
+                </div>
+
+                <textarea
+                    id="userInput"
+                    placeholder="Tell me how you're feeling… (e.g. I feel anxious about my exams)"
+                    rows="5"
+                ></textarea>
+
+                <div class="button-row">
+                    <button id="sendBtn" class="btn btn-primary" onclick="sendMessage()">Send</button>
+                    <button id="voiceBtn" class="btn btn-secondary" onclick="startVoice()">Voice Input</button>
+                    <button id="uploadAudioBtn" class="btn btn-secondary" onclick="document.getElementById('audioFile').click()">Upload Audio Question</button>
+                    <button id="clearBtn" class="btn btn-ghost" onclick="clearChat()">Clear</button>
+                </div>
+
+                <input type="file" id="audioFile" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm,.flac" hidden>
+
+                <div id="audioPreviewBox" class="audio-preview hidden">
+                    <p id="audioFileName" class="audio-filename"></p>
+                    <audio id="audioPreview" controls></audio>
+                    <div class="audio-actions">
+                        <button id="transcribeBtn" class="btn btn-secondary" onclick="transcribeAudio()">Transcribe Audio</button>
+                        <button id="sendAudioBtn" class="btn btn-primary" onclick="sendAudioQuestion()">Send Audio Question</button>
+                    </div>
+                    <p id="audioStatus" class="audio-status"></p>
+                </div>
+
+                <details class="multimodal-section">
+                    <summary>Multimodal signals (voice · facial · physiological)</summary>
+                    <div class="multimodal-grid">
+                        <label>
+                            Voice tone
+                            <select id="voiceTone">
+                                <option value="">Not provided</option>
+                                <option value="calm">Calm</option>
+                                <option value="trembling">Trembling / nervous</option>
+                                <option value="flat">Flat / low energy</option>
+                                <option value="loud">Loud / intense</option>
+                                <option value="hesitant">Hesitant</option>
+                            </select>
+                        </label>
+                        <label>
+                            Facial expression
+                            <select id="facialExpression">
+                                <option value="">Not provided</option>
+                                <option value="neutral">Neutral</option>
+                                <option value="happy">Happy</option>
+                                <option value="sad">Sad</option>
+                                <option value="angry">Angry</option>
+                                <option value="fear">Fear / anxiety</option>
+                            </select>
+                        </label>
+                        <label>
+                            Heart rate (bpm)
+                            <input type="number" id="heartRate" min="40" max="200" placeholder="72">
+                        </label>
+                        <label>
+                            Stress level (0–1)
+                            <input type="range" id="stressLevel" min="0" max="100" value="30">
+                            <span id="stressValue">0.30</span>
+                        </label>
+                    </div>
+                </details>
+            </section>
+
+            <section class="panel response-panel">
+                <h2>Therapeutic Response</h2>
+                <div id="emotionBadge" class="emotion-badge hidden">
+                    <span id="emotionLabel">neutral</span>
+                    <span id="confidenceLabel">—</span>
+                </div>
+                <div id="responseBox" class="response-box">
+                    <p class="placeholder">Your therapy-style response will appear here…</p>
+                </div>
+                <div id="crisisBox" class="crisis-box hidden"></div>
+            </section>
+
+            <section class="panel explain-panel">
+                <h2>Explainable AI</h2>
+                <p class="hint">Transparent reasoning behind each response.</p>
+                <pre id="explainBox" class="explain-box">{}</pre>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Not a replacement for professional mental health care. In crisis, call <strong>988</strong> (US) or your local emergency line.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

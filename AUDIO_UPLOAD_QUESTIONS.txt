@@ -1,0 +1,192 @@
+================================================================================
+     AI THERAPY ASSISTANT — AUDIO UPLOAD GUIDE & 20 QUESTIONS TO RECORD
+================================================================================
+Project: AI-Therapy-Assistant
+Website: http://127.0.0.1:5000
+
+HOW TO USE:
+  1. Record each question below as an audio file (WAV or MP3)
+  2. Save files in the audio_questions/ folder (e.g. question_01.wav)
+  3. On the website, click "Upload Audio Question"
+  4. Choose your audio file
+  5. Click "Send Audio Question" (or "Transcribe Audio" first to check text)
+
+SUPPORTED FORMATS: WAV, MP3, M4A, OGG, WEBM, FLAC
+BEST FORMAT:       WAV (works without extra software)
+MAX FILE SIZE:     16 MB
+
+To save as PDF: Open in Word → File → Print → Save as PDF
+================================================================================
+
+
+================================================================================
+                    HOW TO RECORD AUDIO QUESTIONS
+================================================================================
+
+ON WINDOWS (Voice Recorder app):
+  1. Open "Voice Recorder" from Start menu
+  2. Click Record and read one question clearly
+  3. Stop recording → Save as question_01.m4a (or export as WAV)
+
+ON PHONE:
+  1. Use Voice Memos (iPhone) or Voice Recorder (Android)
+  2. Record the question in English, speak clearly
+  3. Transfer file to your computer (email, USB, OneDrive)
+  4. Upload on the website
+
+RECORDING TIPS:
+  - Speak in a quiet room
+  - Hold microphone 15–20 cm from your mouth
+  - Read the full sentence at normal speed
+  - Pause 1 second before and after speaking
+  - Name files: question_01.wav, question_02.wav, etc.
+
+
+================================================================================
+              20 AUDIO QUESTIONS — RECORD & UPLOAD THESE
+================================================================================
+
+FILE NAME: question_01.wav
+SAY:       "I feel anxious about my exams tomorrow."
+AGENT:     CBT Guide          DOMAIN: Education
+--------------------------------------------------------------------------------
+
+FILE NAME: question_02.wav
+SAY:       "I am sad and I don't want to talk to anyone today."
+AGENT:     Supportive Companion    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_03.wav
+SAY:       "I feel angry because my friend ignored my messages."
+AGENT:     Person-Centered Listener    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_04.wav
+SAY:       "I am overwhelmed with work and I cannot focus."
+AGENT:     Mindfulness Coach    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_05.wav
+SAY:       "I feel nervous about making a big decision in my life."
+AGENT:     CBT Guide          DOMAIN: Decision making
+--------------------------------------------------------------------------------
+
+FILE NAME: question_06.wav
+SAY:       "I am stressed about my grades and I feel like a failure."
+AGENT:     CBT Guide          DOMAIN: Education
+--------------------------------------------------------------------------------
+
+FILE NAME: question_07.wav
+SAY:       "I feel lonely even when I am surrounded by people."
+AGENT:     Supportive Companion    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_08.wav
+SAY:       "I am worried about the future and what happens next."
+AGENT:     Mindfulness Coach    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_09.wav
+SAY:       "I feel conflicted about a legal choice I have to make."
+AGENT:     Person-Centered Listener    DOMAIN: Law
+--------------------------------------------------------------------------------
+
+FILE NAME: question_10.wav
+SAY:       "I cannot decide whether to change my job or stay."
+AGENT:     Mindfulness Coach    DOMAIN: Decision making
+--------------------------------------------------------------------------------
+
+FILE NAME: question_11.wav
+SAY:       "I feel happy and grateful for the support I have received."
+AGENT:     Supportive Companion    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_12.wav
+SAY:       "I am frustrated and I want to scream but I am holding it in."
+AGENT:     CBT Guide          DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_13.wav
+SAY:       "I feel tired and empty and I have no energy left."
+AGENT:     Supportive Companion    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_14.wav
+SAY:       "I am scared and my voice is shaking when I think about it."
+AGENT:     Mindfulness Coach    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_15.wav
+SAY:       "I feel unsure and I keep pausing before I say anything."
+AGENT:     Person-Centered Listener    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_16.wav
+SAY:       "I am burned out from studying every single day without rest."
+AGENT:     CBT Guide          DOMAIN: Education
+--------------------------------------------------------------------------------
+
+FILE NAME: question_17.wav
+SAY:       "I feel guilty about something I said to someone I love."
+AGENT:     Person-Centered Listener    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+FILE NAME: question_18.wav
+SAY:       "I am anxious about presenting my project in front of the class."
+AGENT:     Mindfulness Coach    DOMAIN: Education
+--------------------------------------------------------------------------------
+
+FILE NAME: question_19.wav
+SAY:       "I feel stuck and I don't trust my own judgment anymore."
+AGENT:     CBT Guide          DOMAIN: Decision making
+--------------------------------------------------------------------------------
+
+FILE NAME: question_20.wav
+SAY:       "I need support right now because today has been really hard."
+AGENT:     Supportive Companion    DOMAIN: Therapy
+--------------------------------------------------------------------------------
+
+
+================================================================================
+                    WEBSITE STEPS (AFTER RECORDING)
+================================================================================
+
+STEP 1: Start server
+   cd backend
+   pip install -r requirements.txt
+   python app.py
+
+STEP 2: Open http://127.0.0.1:5000
+
+STEP 3: Set Agent and Domain (see table above for each question)
+
+STEP 4: Click "Upload Audio Question"
+
+STEP 5: Select your recorded file (e.g. question_01.wav)
+
+STEP 6: Choose one:
+   A) "Transcribe Audio"  → checks text in the box, then click Send
+   B) "Send Audio Question" → transcribes + gets therapy response automatically
+
+STEP 7: Check Therapeutic Response and Explainable AI panels
+
+
+================================================================================
+                         TROUBLESHOOTING
+================================================================================
+
+Error: "Could not understand audio"
+  → Record again more clearly in English
+
+Error: "Could not read .mp3 file"
+  → Save as WAV instead, or install ffmpeg for MP3 support
+
+Error: "Speech recognition service unavailable"
+  → Check your internet connection (Google speech API is used)
+
+Transcription wrong words
+  → Click Transcribe Audio, edit text in the box, then click Send
+
+================================================================================
+                           END OF AUDIO GUIDE
+================================================================================
