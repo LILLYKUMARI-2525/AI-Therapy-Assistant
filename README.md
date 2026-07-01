@@ -7,19 +7,42 @@ An explainable, multimodal AI therapy assistant that responds in **therapeutic f
 | Pillar | Implementation |
 |--------|----------------|
 | **Explainable AI** | Every response includes mood detection, fusion weights, strategy, agent, and safety assessment |
-| **Multimodal** | Text + voice tone + facial expression + physiological signals (heart rate, stress) |
+| **Multimodal** | Text + voice tone (keyword-based mood detection with weighted fusion) + audio upload |
 | **Personalized agents** | 4 therapy styles: Supportive, CBT, Mindfulness, Person-Centered |
 | **Ethical safety** | Crisis keyword detection, elevated-risk handling, crisis resources |
 | **Domain expansion** | Therapy, Education, Law (ethical support), Decision-making modes |
+| **User authentication** | Secure login/signup with bcrypt password hashing |
+| **Persistent storage** | SQLite database for user profiles and session history |
+| **User dashboard** | Profile management and session statistics |
 
 ## Project Structure
 
 ```
 AI-Therapy-Assistant/
-├── backend/              # Flask API + production server
-├── frontend/             # HTML, CSS, JavaScript UI
-├── Dockerfile            # Container deployment
-├── render.yaml           # One-click Render deploy
+├── backend/
+│   ├── app.py                 # Flask application
+│   ├── config.py              # Configuration (DATABASE_PATH, etc.)
+│   ├── database.py            # SQLite database schema
+│   ├── requirements.txt       # Python dependencies
+│   ├── wsgi.py                # Production WSGI entry point
+│   └── services/
+│       ├── therapy_engine.py  # Therapy response generation
+│       ├── multimodal_processor.py  # Mood detection & fusion
+│       ├── ethics_filter.py   # Crisis detection
+│       ├── explainability.py  # Explainable AI reasoning
+│       ├── personalization.py # User personalization
+│       ├── auth_service.py    # User authentication
+│       └── audio_processor.py # Audio transcription
+├── frontend/
+│   ├── index.html             # Main therapy interface
+│   ├── login.html             # User login page
+│   ├── signup.html            # User registration page
+│   ├── dashboard.html          # User dashboard
+│   ├── style.css              # Styling
+│   └── script.js              # Frontend logic
+├── Dockerfile                 # Container deployment
+├── render.yaml                # One-click Render deploy
+├── generate_practice_questions.py  # PDF question generator
 └── README.md
 ```
 
@@ -32,6 +55,18 @@ python app.py
 ```
 
 Open **http://127.0.0.1:5000** in your browser (serves both UI and API).
+
+**First-time setup:**
+1. Sign up at `http://127.0.0.1:5000/signup.html`
+2. Login at `http://127.0.0.1:5000/login.html`
+3. Access the main app at `http://127.0.0.1:5000/index.html`
+4. View your dashboard at `http://127.0.0.1:5000/dashboard.html`
+
+**Generate practice questions PDF:**
+```bash
+python generate_practice_questions.py
+```
+This creates `AI_Therapy_Assistant_Practice_Questions.pdf` with 160 practice questions.
 
 ---
 
@@ -89,6 +124,7 @@ Push the image to Docker Hub / AWS ECR / GitHub Container Registry and deploy on
 | `PORT` | `5000` | Server port (set automatically on Render/Railway) |
 | `FLASK_DEBUG` | `false` | Set `true` only for local debugging |
 | `ALLOWED_ORIGINS` | localhost URLs | Comma-separated CORS origins |
+| `DATABASE_PATH` | `therapy_assistant.db` | SQLite database file path |
 
 Copy `.env.example` to `.env` for local overrides.
 
@@ -106,11 +142,30 @@ Copy `.env.example` to `.env` for local overrides.
   "user_id": "user_123",
   "agent": "cbt",
   "domain": "education",
-  "voice": { "tone": "trembling" },
-  "facial": { "expression": "fear", "confidence": 0.8 },
-  "physio": { "heart_rate": 95, "stress_level": 0.7 }
+  "voice": { "tone": "trembling" }
 }
 ```
+
+**POST** `/api/auth/signup` — Register new user
+
+```json
+{
+  "username": "john_doe",
+  "email": "john@example.com",
+  "password": "secure_password"
+}
+```
+
+**POST** `/api/auth/login` — User login
+
+```json
+{
+  "username": "john_doe",
+  "password": "secure_password"
+}
+```
+
+**GET** `/api/auth/user/<username>` — Get user information
 
 ## Therapy vs Question Format
 
