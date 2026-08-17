@@ -12,17 +12,21 @@ const API_BASE = (() => {
     return window.location.origin;
 })();
 
-const USER_ID = "user_" + Math.random().toString(36).slice(2, 10);
+// Use authenticated username from localStorage
+const USER_ID = localStorage.getItem('username') || 'guest';
 
-let recognition = null;
 let selectedAudioFile = null;
 
 document.addEventListener("DOMContentLoaded", () => {
     loadConfig();
-    setupStressSlider();
     setupEnterKey();
     setupAudioUpload();
 });
+
+function logout() {
+    localStorage.removeItem('username');
+    window.location.href = 'login.html';
+}
 
 async function loadConfig() {
     try {
@@ -49,14 +53,6 @@ async function loadConfig() {
     } catch {
         console.warn("Backend not running — start with: python app.py");
     }
-}
-
-function setupStressSlider() {
-    const slider = document.getElementById("stressLevel");
-    const label = document.getElementById("stressValue");
-    slider.addEventListener("input", () => {
-        label.textContent = (slider.value / 100).toFixed(2);
-    });
 }
 
 function setupEnterKey() {
@@ -92,20 +88,6 @@ function collectMultimodalPayload() {
     const voiceTone = document.getElementById("voiceTone").value;
     if (voiceTone) {
         payload.voice = { tone: voiceTone };
-    }
-
-    const expression = document.getElementById("facialExpression").value;
-    if (expression) {
-        payload.facial = { expression, confidence: 0.75 };
-    }
-
-    const hr = document.getElementById("heartRate").value;
-    const stress = document.getElementById("stressLevel").value;
-    if (hr || stress) {
-        payload.physio = {
-            heart_rate: hr ? parseInt(hr, 10) : 72,
-            stress_level: parseInt(stress, 10) / 100,
-        };
     }
 
     return payload;
@@ -181,41 +163,6 @@ function displayResponse(data) {
     }
 }
 
-function startVoice() {
-    const SpeechRecognition =
-        window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-        alert("Voice input is not supported in this browser. Try Chrome or Edge.");
-        return;
-    }
-
-    if (!recognition) {
-        recognition = new SpeechRecognition();
-        recognition.continuous = false;
-        recognition.interimResults = false;
-        recognition.lang = "en-US";
-
-        recognition.onresult = (event) => {
-            const transcript = event.results[0][0].transcript;
-            document.getElementById("userInput").value = transcript;
-            document.getElementById("voiceTone").value = "hesitant";
-        };
-
-        recognition.onerror = (event) => {
-            console.error("Speech recognition error:", event.error);
-        };
-    }
-
-    const voiceBtn = document.getElementById("voiceBtn");
-    voiceBtn.textContent = "Listening…";
-    recognition.start();
-
-    recognition.onend = () => {
-        voiceBtn.textContent = "Voice Input";
-    };
-}
-
 function setupAudioUpload() {
     document.getElementById("audioFile").addEventListener("change", (e) => {
         const file = e.target.files[0];
@@ -243,14 +190,6 @@ function buildAudioFormData() {
 
     const voiceTone = document.getElementById("voiceTone").value;
     if (voiceTone) formData.append("voice_tone", voiceTone);
-
-    const expression = document.getElementById("facialExpression").value;
-    if (expression) formData.append("facial_expression", expression);
-
-    const hr = document.getElementById("heartRate").value;
-    const stress = document.getElementById("stressLevel").value;
-    if (hr) formData.append("heart_rate", hr);
-    if (stress) formData.append("stress_level", (parseInt(stress, 10) / 100).toFixed(2));
 
     return formData;
 }

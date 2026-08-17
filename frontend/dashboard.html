@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Therapy Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <div class="header-content">
+                <div class="avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div>
+                    <h1 id="welcomeTitle">Welcome</h1>
+                    <p class="subtitle">Your therapy journey dashboard</p>
+                </div>
+            </div>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+        </div>
+
+        <div class="main-grid">
+            <div class="panel">
+                <h2>Profile Information</h2>
+                <p class="hint">Your account details and preferences</p>
+                <div id="profileInfo">
+                    <p><strong>Username:</strong> <span id="username">Loading...</span></p>
+                    <p><strong>Email:</strong> <span id="email">Loading...</span></p>
+                    <p><strong>Member Since:</strong> <span id="joinedDate">Loading...</span></p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Quick Actions</h2>
+                <p class="hint">Start a new session or view history</p>
+                <div class="button-row">
+                    <a href="index.html" class="btn btn-primary">New Therapy Session</a>
+                    <button id="viewHistoryBtn" class="btn btn-secondary">View Session History</button>
+                </div>
+            </div>
+
+            <div class="panel explain-panel">
+                <h2>Session Statistics</h2>
+                <p class="hint">Your therapy journey overview</p>
+                <div id="statsInfo">
+                    <p><strong>Total Sessions:</strong> <span id="sessionCount">Loading...</span></p>
+                    <p><strong>Recurring Themes:</strong> <span id="recurringThemes">Loading...</span></p>
+                    <p><strong>Preferred Agent:</strong> <span id="preferredAgent">Loading...</span></p>
+                    <p><strong>Preferred Domain:</strong> <span id="preferredDomain">Loading...</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>This is an <strong>academic/educational project</strong>. It is not a substitute for licensed mental health professionals.</p>
+        </div>
+    </div>
+
+    <script>
+        const username = localStorage.getItem('username');
+        
+        if (!username) {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('welcomeTitle').textContent = `Welcome, ${username}`;
+
+        // Load user info
+        fetch(`/api/auth/user/${username}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('username').textContent = data.username;
+                    document.getElementById('email').textContent = data.email;
+                    document.getElementById('joinedDate').textContent = new Date(data.created_at).toLocaleDateString();
+                }
+            })
+            .catch(err => console.error('Error loading user info:', err));
+
+        // Load profile stats
+        fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                text: '', 
+                user_id: username,
+                agent: 'supportive',
+                domain: 'therapy'
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            // This is a workaround to get profile info - in production, add a dedicated profile endpoint
+            console.log('Profile loaded');
+        })
+        .catch(err => console.error('Error loading profile:', err));
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('username');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

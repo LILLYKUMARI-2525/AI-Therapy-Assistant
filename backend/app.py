@@ -16,6 +16,7 @@ from services.personalization import (
     get_personalization_notes,
 )
 from services.audio_processor import transcribe_audio_file
+from services.auth_service import signup_user, login_user, get_user_info
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
@@ -56,7 +57,7 @@ def server_error(error):
     return jsonify({"error": "Internal server error"}), 500
 
 
-def _process_chat(user_text, voice, facial, physio, user_id, agent_id, domain):
+def _process_chat(user_text, voice, user_id, agent_id, domain):
     """Shared chat pipeline for text and audio inputs."""
     profile = get_or_create_profile(user_id)
     agent_id = agent_id or profile.get("preferred_agent", "supportive")
@@ -64,7 +65,7 @@ def _process_chat(user_text, voice, facial, physio, user_id, agent_id, domain):
 
     update_profile(user_id, agent=agent_id, domain=domain)
 
-    emotional_state = analyze_multimodal_input(user_text, voice, facial, physio)
+    emotional_state = analyze_multimodal_input(user_text, voice)
     safety_result = safety_check(user_text)
 
     if not safety_result["safe"]:
@@ -146,14 +147,48 @@ def get_config():
     })
 
 
+@app.route("/api/auth/signup", methods=["POST"])
+def signup():
+    """Register a new user."""
+    data = request.json or {}
+    result = signup_user(
+        username=data.get("username", ""),
+        email=data.get("email", ""),
+        password=data.get("password", "")
+    )
+    if result.get("success"):
+        return jsonify(result), 201
+    return jsonify(result), 400
+
+
+@app.route("/api/auth/login", methods=["POST"])
+def login():
+    """Authenticate a user."""
+    data = request.json or {}
+    result = login_user(
+        username=data.get("username", ""),
+        password=data.get("password", "")
+    )
+    if result.get("success"):
+        return jsonify(result), 200
+    return jsonify(result), 401
+
+
+@app.route("/api/auth/user/<username>", methods=["GET"])
+def get_user(username):
+    """Get user information."""
+    result = get_user_info(username)
+    if result.get("success"):
+        return jsonify(result), 200
+    return jsonify(result), 404
+
+
 @app.route("/api/chat", methods=["POST"])
 def chat():
     data = request.json or {}
     result = _process_chat(
         user_text=data.get("text", ""),
         voice=data.get("voice"),
-        facial=data.get("facial"),
-        physio=data.get("physio"),
         user_id=data.get("user_id", "default_user"),
         agent_id=data.get("agent"),
         domain=data.get("domain"),
@@ -193,25 +228,9 @@ def chat_audio():
     if request.form.get("voice_tone"):
         voice = {"tone": request.form.get("voice_tone")}
 
-    facial = None
-    if request.form.get("facial_expression"):
-        facial = {
-            "expression": request.form.get("facial_expression"),
-            "confidence": 0.75,
-        }
-
-    physio = None
-    if request.form.get("heart_rate") or request.form.get("stress_level"):
-        physio = {
-            "heart_rate": int(request.form.get("heart_rate", 72)),
-            "stress_level": float(request.form.get("stress_level", 0.3)),
-        }
-
     result = _process_chat(
         user_text=transcription["text"],
         voice=voice,
-        facial=facial,
-        physio=physio,
         user_id=request.form.get("user_id", "default_user"),
         agent_id=request.form.get("agent"),
         domain=request.form.get("domain"),

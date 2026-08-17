@@ -7,6 +7,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <script>
+        // Check authentication
+        if (!localStorage.getItem('username')) {
+            window.location.href = 'login.html';
+        }
+    </script>
     <div class="app">
         <header class="header">
             <div class="header-content">
@@ -16,6 +22,7 @@
                     <p class="subtitle">Explainable · Multimodal · Ethical · Personalized</p>
                 </div>
             </div>
+            <button onclick="logout()" class="btn btn-secondary" style="margin-left: auto;">Logout</button>
         </header>
 
         <main class="main-grid">
@@ -42,7 +49,6 @@
 
                 <div class="button-row">
                     <button id="sendBtn" class="btn btn-primary" onclick="sendMessage()">Send</button>
-                    <button id="voiceBtn" class="btn btn-secondary" onclick="startVoice()">Voice Input</button>
                     <button id="uploadAudioBtn" class="btn btn-secondary" onclick="document.getElementById('audioFile').click()">Upload Audio Question</button>
                     <button id="clearBtn" class="btn btn-ghost" onclick="clearChat()">Clear</button>
                 </div>
@@ -60,7 +66,7 @@
                 </div>
 
                 <details class="multimodal-section">
-                    <summary>Multimodal signals (voice · facial · physiological)</summary>
+                    <summary>Multimodal signals (voice)</summary>
                     <div class="multimodal-grid">
                         <label>
                             Voice tone
@@ -72,26 +78,6 @@
                                 <option value="loud">Loud / intense</option>
                                 <option value="hesitant">Hesitant</option>
                             </select>
-                        </label>
-                        <label>
-                            Facial expression
-                            <select id="facialExpression">
-                                <option value="">Not provided</option>
-                                <option value="neutral">Neutral</option>
-                                <option value="happy">Happy</option>
-                                <option value="sad">Sad</option>
-                                <option value="angry">Angry</option>
-                                <option value="fear">Fear / anxiety</option>
-                            </select>
-                        </label>
-                        <label>
-                            Heart rate (bpm)
-                            <input type="number" id="heartRate" min="40" max="200" placeholder="72">
-                        </label>
-                        <label>
-                            Stress level (0–1)
-                            <input type="range" id="stressLevel" min="0" max="100" value="30">
-                            <span id="stressValue">0.30</span>
                         </label>
                     </div>
                 </details>
